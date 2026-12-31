@@ -64,10 +64,10 @@
   .burger svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 
   /* hero */
-  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(calc(100svh - 80px),760px)}
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(480px,calc(100svh - 250px),760px)}
   .hero .say{margin-inline-start:max(32px,calc((200% - 1200px)/2));border-inline-start:5px double var(--rule);padding:48px 40px 48px 56px;display:flex;flex-direction:column;justify-content:center}
   .hero .firm{color:var(--text2);margin-bottom:16px}
-  .hero h1{font-size:clamp(36px,4.3vw,60px);line-height:1.36}
+  .hero h1{font-size:clamp(40px,5vw,72px);line-height:1.36}
   .hero .lead{margin-top:24px;font-size:18px;color:var(--text2);max-width:33rem}
   .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
   .hero .photo{height:100%;width:100%;object-fit:cover;object-position:60% 50%}
@@ -99,7 +99,7 @@
 
   /* figures */
   .figs{background:var(--navy-deep);color:#fff}
-  .figs .sheet{border-color:rgba(255,255,255,.34);padding-block:80px}
+  .figs .sheet{border-color:rgba(255,255,255,.34);padding-block:48px}
   .figs h2{color:#fff}
   .figs dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;align-items:end}
   .figs dl div{display:flex;flex-direction:column-reverse}
@@ -115,8 +115,7 @@
 
   /* partners */
   .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:40px 48px;margin-top:48px;align-items:center}
-  .logos img{height:56px;width:100%;object-fit:contain;filter:grayscale(1);opacity:.78;mix-blend-mode:multiply;transition:filter .18s var(--ease),opacity .18s var(--ease)}
-  .logos li:hover img{filter:none;opacity:1}
+  .logos img{height:56px;width:100%;object-fit:contain;mix-blend-mode:multiply}
 
   /* contact */
   .contact .cols{grid-template-columns:5fr 7fr;gap:48px 64px}
@@ -201,7 +200,7 @@
   <div class="wrap">
     <a href="#home" class="logo"><img src="../images/logo-blue.png" width="1368" height="798" alt="المطرودي والمحمود للمحاماة - محامون وموثقون"></a>
     <nav class="links" id="links" aria-label="القائمة الرئيسية">
-      <a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#stats">الإحصائيات</a><a href="#team">المؤسسون</a><a href="#partners">شركاؤنا</a><a href="#contact">تواصل معنا</a>
+      <a href="#home">الرئيسية</a><a href="#stats">الإحصائيات</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#team">المؤسسون</a><a href="#partners">شركاؤنا</a><a href="#contact">تواصل معنا</a>
     </nav>
     <div class="side">
       <a class="tel" href="tel:00966114822283"><bdi dir="ltr">00966114822283</bdi></a>
@@ -216,11 +215,22 @@
 <section class="hero" id="home">
   <div class="say">
     <p class="firm">المطرودي والمحمود للمحاماة والتوثيق</p>
-    <h1>حلول قانونية متكاملة لجميع الحالات القانونية</h1>
+    <h1>محامون وموثقون في الرياض</h1>
     <p class="lead">نسعى إلى التقدم بمهنة المحاماة لتحقيق العدالة محلياً ودولياً، ونشر الثقافة القانونية لزيادة الوعي في المجتمع والفرد لحفظ حقوقه وفق أفضل المعايير.</p>
     <div class="acts"><a href="#contact" class="btn main">تواصل معنا الآن</a><a href="#about" class="btn quiet">عرض المزيد</a></div>
   </div>
   <div class="pic"><img class="photo" src="../images/slide1.jpg" width="960" height="784" fetchpriority="high" alt="مكتب الشركة في الرياض"></div>
+</section>
+
+<section class="figs" id="stats">
+  <div class="wrap sheet cols">
+    <h2>الإحصائيات</h2>
+    <dl>
+      <div><dt>عدد القضايا</dt><dd><bdi dir="ltr">+3,130</bdi></dd></div>
+      <div><dt>عدد الأحكام</dt><dd><bdi dir="ltr">+8,180</bdi></dd></div>
+      <div><dt>طلبات التنفيذ</dt><dd><bdi dir="ltr">+645</bdi></dd></div>
+    </dl>
+  </div>
 </section>
 
 <section class="about" id="about">
@@ -286,17 +296,6 @@
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="figs" id="stats">
-  <div class="wrap sheet cols">
-    <h2>الإحصائيات</h2>
-    <dl>
-      <div><dt>عدد القضايا</dt><dd><bdi dir="ltr">+3,130</bdi></dd></div>
-      <div><dt>عدد الأحكام</dt><dd><bdi dir="ltr">+8,180</bdi></dd></div>
-      <div><dt>طلبات التنفيذ</dt><dd><bdi dir="ltr">+645</bdi></dd></div>
-    </dl>
   </div>
 </section>
 
