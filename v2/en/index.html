@@ -422,8 +422,8 @@
         <option>Notarization</option><option>Contract drafting</option><option>Company formation</option><option>Trademark registration</option>
       </select>
       <textarea id="f-msg" required class="full" placeholder="Write your message or the details of your consultation"></textarea>
-      <button class="pill" type="submit"><span>Send</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></button>
-      <p class="msg">Thank you, we have received your message and will contact you soon.</p>
+      <button class="pill" type="submit"><span>Send via WhatsApp</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></button>
+      <p class="msg" role="status">WhatsApp opened with your message ready. Press send there so it reaches us.</p>
     </form>
   </div>
 </section>
@@ -539,9 +539,16 @@
     links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
   }, {passive:true});
 
-  // form
+  // form: opens WhatsApp with the message ready
   document.getElementById('cform').addEventListener('submit', e => {
-    e.preventDefault(); e.target.querySelector('.msg').style.display = 'block'; e.target.reset();
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim(), sel = document.getElementById('f-service');
+    const lines = ['Consultation request from the website', 'Name: ' + v('f-name'), 'Mobile: ' + v('f-phone')];
+    if (v('f-email')) lines.push('Email: ' + v('f-email'));
+    if (sel.selectedIndex > 0) lines.push('Service: ' + sel.value);
+    lines.push('', v('f-msg'));
+    window.open('https://wa.me/966500818098?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    e.target.querySelector('.msg').style.display = 'block';
   });
 
   document.getElementById('y').textContent = new Date().getFullYear();

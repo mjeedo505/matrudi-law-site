@@ -422,8 +422,8 @@
         <option>公证服务</option><option>合同起草</option><option>公司设立</option><option>商标注册</option>
       </select>
       <textarea id="f-msg" required class="full" placeholder="请填写您的留言或咨询详情"></textarea>
-      <button class="pill" type="submit"><span>发送</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></button>
-      <p class="msg">我们已收到您的留言，将尽快与您联系。</p>
+      <button class="pill" type="submit"><span>通过 WhatsApp 发送</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></button>
+      <p class="msg" role="status">WhatsApp 已打开并填好您的留言，请在其中点击发送。</p>
     </form>
   </div>
 </section>
@@ -539,9 +539,16 @@
     links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
   }, {passive:true});
 
-  // form
+  // form: opens WhatsApp with the message ready
   document.getElementById('cform').addEventListener('submit', e => {
-    e.preventDefault(); e.target.querySelector('.msg').style.display = 'block'; e.target.reset();
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim(), sel = document.getElementById('f-service');
+    const lines = ['来自网站的咨询申请', '姓名：' + v('f-name'), '手机：' + v('f-phone')];
+    if (v('f-email')) lines.push('邮箱：' + v('f-email'));
+    if (sel.selectedIndex > 0) lines.push('服务：' + sel.value);
+    lines.push('', v('f-msg'));
+    window.open('https://wa.me/966500818098?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    e.target.querySelector('.msg').style.display = 'block';
   });
 
   document.getElementById('y').textContent = new Date().getFullYear();

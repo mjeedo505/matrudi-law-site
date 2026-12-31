@@ -422,8 +422,8 @@
         <option>التوثيق</option><option>صياغة العقود</option><option>تأسيس الشركات</option><option>تسجيل العلامات التجارية</option>
       </select>
       <textarea id="f-msg" required class="full" placeholder="اكتب رسالتك أو تفاصيل استشارتك"></textarea>
-      <button class="pill" type="submit"><span>إرسال</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></button>
-      <p class="msg">تم استلام رسالتك، سنتواصل معك قريباً.</p>
+      <button class="pill" type="submit"><span>إرسال عبر واتساب</span><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9"/></svg></span></button>
+      <p class="msg" role="status">فتحنا لك واتساب برسالتك جاهزة، اضغط إرسال هناك لتصلنا.</p>
     </form>
   </div>
 </section>
@@ -539,9 +539,16 @@
     links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
   }, {passive:true});
 
-  // form
+  // form: opens WhatsApp with the message ready
   document.getElementById('cform').addEventListener('submit', e => {
-    e.preventDefault(); e.target.querySelector('.msg').style.display = 'block'; e.target.reset();
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim(), sel = document.getElementById('f-service');
+    const lines = ['طلب استشارة من الموقع', 'الاسم: ' + v('f-name'), 'الجوال: ' + v('f-phone')];
+    if (v('f-email')) lines.push('البريد: ' + v('f-email'));
+    if (sel.selectedIndex > 0) lines.push('الخدمة: ' + sel.value);
+    lines.push('', v('f-msg'));
+    window.open('https://wa.me/966500818098?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    e.target.querySelector('.msg').style.display = 'block';
   });
 
   document.getElementById('y').textContent = new Date().getFullYear();

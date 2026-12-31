@@ -60,6 +60,7 @@
   .side .langs{display:flex;gap:12px}
   .side .btn{min-height:40px;font-size:15px;padding:0 16px}
   .side .btn.main,.side .btn.main:hover{color:#fff}
+  .links a,.side a{white-space:nowrap}
   .burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--navy);cursor:pointer;place-items:center}
   .burger svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 
@@ -129,7 +130,7 @@
   .full{grid-column:1/-1}
   label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
   input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #c9cedb;border-radius:8px;background:#fff;color:var(--ink);font:400 16px/1.6 var(--sans)}
-  input[type=tel],input[type=email]{direction:ltr;text-align:end}
+  [dir=rtl] input[type=tel],[dir=rtl] input[type=email]{direction:ltr;text-align:end}
   textarea{min-height:136px;resize:vertical}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:0;border-color:transparent}
   form .btn{justify-self:start}
@@ -145,7 +146,7 @@
   .foot a:hover{color:var(--navy)}
   .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 
-  .wa{position:fixed;bottom:20px;left:20px;width:52px;height:52px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;z-index:15;transition:background-color .15s var(--ease)}
+  .wa{position:fixed;bottom:20px;inset-inline-end:20px;width:52px;height:52px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;z-index:15;transition:background-color .15s var(--ease)}
   .wa:hover{background:#178045}
   .wa svg{width:28px;height:28px;fill:#fff}
 
@@ -204,7 +205,7 @@
     </nav>
     <div class="side">
       <a class="tel" href="tel:00966114822283"><bdi dir="ltr">00966114822283</bdi></a>
-      <span class="langs"><a href="../v2/en/" lang="en" hreflang="en">EN</a><a href="../v2/zh/" lang="zh" hreflang="zh">中文</a></span>
+      <span class="langs"><a href="en/" lang="en" hreflang="en">EN</a><a href="zh/" lang="zh" hreflang="zh">中文</a></span>
       <a href="#contact" class="btn main">اطلب استشارتك</a>
       <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
