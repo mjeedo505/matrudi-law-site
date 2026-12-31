@@ -365,12 +365,7 @@
       <h2 class="t">الإحصائيات</h2>
     </div>
     <div class="grp rv">
-      <h3>ناجز <small>منصة وزارة العدل</small></h3>
-      <div class="sgrid" id="najiz"></div>
-    </div>
-    <div class="grp rv">
-      <h3>معين</h3>
-      <div class="sgrid" id="mueen"></div>
+      <div class="sgrid" id="totals"></div>
     </div>
   </div>
 </section>
@@ -483,21 +478,13 @@
   const svg = k => `<svg class="i" viewBox="0 0 24 24">${ico[k]}</svg>`;
 
   // stats
-  const najiz = [
-    [335,'القضايا','','scale'],
-    [4,'القضايا القائمة','','clock'],
-    [360,'الأحكام','','gavel'],
-    [85,'الموكِّلون','','users'],
+  const totals = [
+    [3130,'عدد القضايا','','scale'],
+    [8180,'عدد الأحكام','','gavel'],
     [645,'طلبات التنفيذ','','file']
   ];
-  const mueen = [
-    [2795,'القضايا','','scale'],
-    [425,'القضايا القائمة','','clock'],
-    [7820,'الأحكام','','gavel']
-  ];
   const stat = ([n,t,s,k]) => `<div class="stat"><div class="ic">${svg(k)}</div><span class="num" dir="ltr" data-to="${n}" data-plus="${n>=5?'+':''}">${n>=5?'+':''}${n.toLocaleString('en-US')}</span><b>${t}</b>${s?`<p>${s}</p>`:''}</div>`;
-  document.getElementById('najiz').innerHTML = najiz.map(stat).join('');
-  document.getElementById('mueen').innerHTML = mueen.map(stat).join('');
+  document.getElementById('totals').innerHTML = totals.map(stat).join('');
   // count up from 0 when the numbers come into view
   const nums = document.querySelectorAll('.stat .num');
   const run = el => {
